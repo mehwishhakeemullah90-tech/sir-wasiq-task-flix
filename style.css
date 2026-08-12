@@ -1,0 +1,405 @@
+/* ============================================================
+   RESET
+   Removes the default spacing browsers add to every element
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* ============================================================
+   HERO SECTION
+   Full-width dark section with a background image
+   ============================================================ */
+.hero {
+  /* Background image — save your photo to images/hero-bg.jpg */
+  background-image: url("images/hero-bg.jpg");
+  background-color: #2a0a1a;    /* dark fallback if image is missing */
+  background-size: cover;
+  background-position: center;
+
+  /* Extra padding at the bottom makes room for cards to overlap */
+  padding-bottom: 160px;
+
+  /* position: relative lets us place the dark overlay on top */
+  position: relative;
+}
+
+/* Dark semi-transparent overlay — makes text easy to read */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(20, 5, 15, 0.52);
+  z-index: 1;
+}
+
+
+/* ============================================================
+   NAVBAR
+   display: flex puts the logo and links side by side
+   ============================================================ */
+.navbar {
+  display: flex;                  /* logo and links sit in ONE row */
+  justify-content: space-between; /* logo pushed LEFT, links pushed RIGHT */
+  align-items: center;            /* both vertically centered */
+
+  padding: 24px 55px;
+  position: relative;
+  z-index: 10;                    /* sits above the dark overlay */
+}
+
+/* Logo text */
+.logo {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.logo strong {
+  font-weight: 900;
+}
+
+/* Nav links container */
+.nav-links {
+  display: flex;   /* all links sit side by side in ONE row */
+  gap: 30px;       /* space between each link */
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Underline on the active link (HOME) */
+.nav-links .active a {
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 3px;
+}
+
+.nav-links a:hover {
+  color: #F5FF00;
+}
+
+
+/* ============================================================
+   HERO CONTENT
+   display: flex with flex-direction: column stacks everything
+   top to bottom and centers it all
+   ============================================================ */
+.hero-content {
+  display: flex;
+  flex-direction: column; /* heading → subheading → paragraph → buttons */
+  align-items: center;    /* centers every child horizontally */
+  text-align: center;
+
+  padding: 65px 20px 0;
+  position: relative;
+  z-index: 10;            /* sits above the dark overlay */
+}
+
+/* Big first heading */
+.hero-content h1 {
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+/* Second heading line */
+.hero-content h2 {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+/* Yellow color for "EXPRESS" and "ONE PAGE" */
+.yellow {
+  color: #F5FF00;
+}
+
+/* Description paragraph */
+.hero-content p {
+  color: #dddddd;
+  font-size: 15px;
+  line-height: 1.75;
+  margin-top: 22px;
+  max-width: 580px;
+}
+
+
+/* ============================================================
+   HERO BUTTONS
+   display: flex puts both buttons side by side in ONE row
+   ============================================================ */
+.hero-buttons {
+  display: flex;   /* GET STARTED and LEARN MORE sit side by side */
+  gap: 14px;       /* space between the two buttons */
+  margin-top: 30px;
+}
+
+/* Base button style shared by both buttons */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.82;
+}
+
+.btn-blue  { background-color: #29A9E8; }  /* blue button */
+.btn-green { background-color: #3FA55B; }  /* green button */
+
+
+/* ============================================================
+   CARDS SECTION
+   Wraps all 4 cards. The negative margin-top pulls it UP
+   into the hero section so the cards overlap the hero.
+   ============================================================ */
+.cards-section {
+  display: flex;    /* all 4 cards sit side by side in ONE row */
+  gap: 0;
+
+  /* Pulls the whole section UP by 120px into the hero area */
+  margin-top: -120px;
+
+  /* z-index makes cards appear ON TOP of the hero */
+  position: relative;
+  z-index: 20;
+
+  /* Center the row and limit max width */
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Re-apply negative top margin after auto left/right override */
+  margin-top: -120px;
+
+  /* White background so the whole section looks like one white block */
+  background-color: #ffffff;
+
+  /* Rounded bottom corners — 0=top-left, 0=top-right, 40px=bottom-right, 40px=bottom-left */
+  border-radius: 0 0 30px 30px;
+
+  /* Clips child cards so they don't overflow the rounded corners */
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   SINGLE CARD
+   ============================================================ */
+.card {
+  flex: 1;   /* each card gets EQUAL width automatically */
+
+  display: flex;
+  flex-direction: column;  /* stack: icon → heading → paragraph → button */
+  align-items: center;     /* center everything inside */
+  text-align: center;
+
+  background-color: #ffffff;
+  padding: 35px 22px 28px;
+  border-right: 1px solid #eeeeee;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+.card:last-child {
+  border-right: none;
+}
+
+
+/* ============================================================
+   ICON CIRCLE
+   A round colored circle with an icon inside
+   ============================================================ */
+.card-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;       /* makes it a perfect circle */
+  display: flex;
+  justify-content: center;  /* icon centered horizontally */
+  align-items: center;      /* icon centered vertically */
+  margin-bottom: 18px;
+}
+
+/* SVG icon inside the circle */
+.card-icon svg {
+  width: 30px;
+  height: 30px;
+  fill: #ffffff;
+}
+
+/* Circle background colors */
+.icon-blue   { background-color: #29A9E8; }
+.icon-green  { background-color: #3FA55B; }
+.icon-orange { background-color: #FFB52E; }
+.icon-purple { background-color: #8A2B83; }
+
+
+/* ============================================================
+   CARD TEXT
+   ============================================================ */
+.card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #777777;
+  line-height: 1.75;
+  margin-bottom: 20px;
+  flex: 1;   /* grows to fill space — pushes button to the bottom */
+}
+
+
+/* ============================================================
+   CARD BUTTON (small LEARN MORE at the bottom of each card)
+   ============================================================ */
+.card-btn {
+  display: inline-block;
+  padding: 8px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.card-btn:hover {
+  opacity: 0.82;
+}
+
+/* Button colors match their card icon color */
+.card-btn-blue   { background-color: #29A9E8; }
+.card-btn-green  { background-color: #3FA55B; }
+.card-btn-orange { background-color: #FFB52E; }
+.card-btn-purple { background-color: #8A2B83; }
+
+
+/* =============================================================== */
+/* fover effect */
+/* Card basic transition */
+.card {
+    transition: 0.3s ease;
+}
+
+/* Card 1 - Blue */
+.card:nth-child(1):hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(41, 169, 232, 0.35);
+}
+
+/* Card 2 - Green */
+.card:nth-child(2):hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(63, 165, 91, 0.35);
+}
+
+/* Card 3 - Orange */
+.card:nth-child(3):hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 181, 46, 0.35);
+}
+
+/* Card 4 - Purple */
+.card:nth-child(4):hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(138, 43, 131, 0.35);
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   When screen is 768px or narrower, stack things vertically
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* Navbar becomes vertical */
+  .navbar {
+    flex-direction: column;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  /* Nav links wrap to fit small screen */
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  /* Smaller hero headings */
+  .hero-content h1 { font-size: 28px; letter-spacing: 1px; }
+  .hero-content h2 { font-size: 22px; letter-spacing: 1px; }
+
+  /* Buttons stack vertically on mobile */
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Less overlap on small screens */
+  .cards-section {
+    flex-direction: column;  /* cards stack vertically */
+    margin-top: -70px;
+    padding: 0 15px 40px;
+  }
+
+  /* Remove right border, add bottom border between stacked cards */
+  .card {
+    border-right: none;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .card:last-child {
+    border-bottom: none;
+  }
+
+}
